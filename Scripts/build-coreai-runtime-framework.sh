@@ -37,6 +37,11 @@ if [ ! -f "$RUNTIME_DIR/Package.swift" ]; then
   exit 66
 fi
 
+# This is an independent Swift package resolved inside the host archive.
+# Xcode Cloud disables implicit dependency resolution: its nested lockfile
+# must travel with AICoreKit, including the full Core AI transitive graph.
+python3 "$ROOT_DIR/Scripts/verify-coreai-runtime-lockfile.py"
+
 mkdir -p "$OUTPUT_DIR"
 
 DEST_FRAMEWORK="$OUTPUT_DIR/$FRAMEWORK_NAME.framework"
