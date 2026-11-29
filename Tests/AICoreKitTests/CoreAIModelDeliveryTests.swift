@@ -3,13 +3,13 @@ import Foundation
 @testable import AIProviderCoreAI
 
 final class CoreAIModelDeliveryTests: XCTestCase {
-    private let hash = String(repeating: "a", count: 64)
+    private let expectedDigest = String(repeating: "a", count: 64)
 
     private func manifest(_ paths: [String]) -> CoreAIModelReleaseManifest {
         CoreAIModelReleaseManifest(
             schemaVersion: 1, artifactID: "fixture", sourceIdentifier: "fixture/model",
             files: paths.enumerated().map {
-                .init(path: $0.element, asset: "model-\($0.offset)", bytes: 1, sha256: hash)
+                .init(path: $0.element, asset: "model-\($0.offset)", bytes: 1, sha256: expectedDigest)
             }
         )
     }
