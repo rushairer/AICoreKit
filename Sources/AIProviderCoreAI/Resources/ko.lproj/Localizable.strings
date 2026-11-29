@@ -1,0 +1,6 @@
+"Verified model download" = "검증된 모델 다운로드";
+"Cancel download" = "다운로드 취소";
+"Download the model once over Wi-Fi. First preparation is still required after download." = "Wi-Fi로 모델을 한 번 다운로드하세요. 다운로드 후에도 최초 준비가 필요합니다.";
+"Model download is not available yet." = "모델 다운로드를 아직 사용할 수 없습니다.";
+"Model download failed. Please retry." = "모델 다운로드에 실패했습니다. 다시 시도하세요.";
+"Download local model" = "로컬 모델 다운로드";

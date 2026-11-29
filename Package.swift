@@ -3,6 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "AICoreKit",
+    defaultLocalization: "en",
     platforms: [
         .iOS(.v17),
         .macOS(.v14)
@@ -40,7 +41,11 @@ let package = Package(
             name: "AICoreWeakBridgeShim",
             publicHeadersPath: "include"
         ),
-        .target(name: "AIProviderCoreAI", dependencies: ["AICore"]),
+        .target(
+            name: "AIProviderCoreAI",
+            dependencies: ["AICore"],
+            resources: [.process("Resources")]
+        ),
         .target(
             name: "AIProviderCoreAIWeakLink",
             dependencies: [

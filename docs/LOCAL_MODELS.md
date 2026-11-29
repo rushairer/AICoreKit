@@ -4,6 +4,13 @@ This document is the required integration contract for applications that use AIC
 
 AICoreKit owns the reusable export, install, lifecycle, weak-link runtime, and validation infrastructure. The host application owns the product resource destination, bundling/download policy, user-facing settings, and product-specific inference semantics.
 
+## On-demand distribution
+
+See [MODEL_DELIVERY.md](MODEL_DELIVERY.md) for the shared optional model
+download provider, versioned release contract and required publication gates.
+Bundled developer exports remain supported; distribution can intentionally
+omit models only when the download/fallback policy is documented and tested.
+
 ## Important distinction
 
 A host that compiles successfully without a model resource has proved only **graceful degradation**.

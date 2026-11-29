@@ -1,0 +1,6 @@
+"Verified model download" = "検証済みモデルのダウンロード";
+"Cancel download" = "ダウンロードをキャンセル";
+"Download the model once over Wi-Fi. First preparation is still required after download." = "Wi-Fi でモデルを一度ダウンロードしてください。ダウンロード後も初回準備が必要です。";
+"Model download is not available yet." = "モデルのダウンロードはまだ利用できません。";
+"Model download failed. Please retry." = "モデルのダウンロードに失敗しました。再試行してください。";
+"Download local model" = "ローカルモデルをダウンロード";

@@ -11,6 +11,10 @@ public final class CoreAIModelSettingsStore:
     public private(set) var state:
         CoreAIModelLifecycleState
 
+    public let modelDelivery: CoreAIModelDelivery?
+    @Published public private(set) var downloadState: CoreAIModelDownloadState = .idle
+    private var downloadTask: Task<Void, Never>?
+
     private let lifecycleController:
         CoreAIModelLifecycleController
 
@@ -24,8 +28,10 @@ public final class CoreAIModelSettingsStore:
             CoreAIModelLifecycleController,
         initialState:
             CoreAIModelLifecycleState =
-                .notPrepared
+                .notPrepared,
+        modelDelivery: CoreAIModelDelivery? = nil
     ) {
+        self.modelDelivery = modelDelivery
         self.profile =
             profile
         self.lifecycleController =
@@ -58,6 +64,39 @@ public final class CoreAIModelSettingsStore:
     deinit {
         observationTask?
             .cancel()
+        downloadTask?.cancel()
+    }
+
+    public func startModelDownload() {
+        guard let modelDelivery, downloadTask == nil, state == .missingModel else { return }
+        downloadState = .downloading(0)
+        downloadTask = Task { [weak self] in
+            guard let self else { return }
+            defer { self.downloadTask = nil }
+            do {
+                try await modelDelivery.install { [weak self] fraction in
+                    await self?.setDownloadProgress(fraction)
+                }
+                _ = await self.refreshState()
+                self.downloadState = .installed
+            } catch {
+                if Task.isCancelled || error is CancellationError {
+                    self.downloadState = .idle
+                } else if (error as? CoreAIModelDeliveryError) == .sourceUnavailable {
+                    self.downloadState = .sourceUnavailable
+                } else {
+                    self.downloadState = .failed
+                }
+            }
+        }
+    }
+
+    public func cancelModelDownload() {
+        downloadTask?.cancel()
+    }
+
+    private func setDownloadProgress(_ fraction: Double) {
+        downloadState = .downloading(fraction)
     }
 
     @discardableResult

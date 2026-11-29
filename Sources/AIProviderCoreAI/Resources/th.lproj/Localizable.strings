@@ -1,0 +1,6 @@
+"Verified model download" = "การดาวน์โหลดโมเดลที่ตรวจสอบแล้ว";
+"Cancel download" = "ยกเลิกการดาวน์โหลด";
+"Download the model once over Wi-Fi. First preparation is still required after download." = "ดาวน์โหลดโมเดลผ่าน Wi-Fi เพียงครั้งเดียว หลังดาวน์โหลดยังต้องเตรียมโมเดลครั้งแรก";
+"Model download is not available yet." = "ยังไม่เปิดให้ดาวน์โหลดโมเดล";
+"Model download failed. Please retry." = "ดาวน์โหลดโมเดลไม่สำเร็จ โปรดลองอีกครั้ง";
+"Download local model" = "ดาวน์โหลดโมเดลในอุปกรณ์";

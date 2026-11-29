@@ -12,6 +12,15 @@ The target is three production consumers with deliberately different workloads.
 | FateAtlas | Pins AICoreKit `f6660787`; AppAIKit keeps the product API while provider construction, chat/streaming, structured cloud paths, and connection-test protocol execution delegate to AICoreKit | Incrementally remove duplicated generic provider/runtime plumbing without leaking vendor details into product UI | OpenAI Responses, Anthropic, DeepSeek/custom compatible endpoints, structured generation, streaming/fallback |
 | MetronomePro | Pins AICoreKit with shared response validation and local-model provisioning; Practice Coach exposes Automatic / On-device / Cloud routing through `AIProviderConfiguration` and Keychain | Evidence-grounded Practice Coach with explicit local/cloud routing | deterministic evidence boundary, real Qwen resource provisioning/device inference, local-only vs remote-only policy, shared settings across MetronomePro/Metronome26 |
 
+## Model delivery alignment
+
+ColorCamera and MetronomePro/26 are the Core AI consumers targeted for the
+shared on-demand download contract in [MODEL_DELIVERY.md](MODEL_DELIVERY.md).
+FateAtlas currently uses cloud provider infrastructure only and does not
+require Qwen resources. Do not enable a local runtime in cloud-only products
+just to align dependencies. Publication and signed-device download validation
+remain open.
+
 ## What counts as a production consumer
 
 A repository counts only when all of the following are true:

@@ -35,6 +35,7 @@ Every provider should receive contract tests for capability declaration, availab
 - Read `docs/CONSUMER_INTEGRATION.md` for any production consumer integration and `docs/LOCAL_MODELS.md` before changing any Core AI local-model consumer.
 - A host build that succeeds without a real model resource proves graceful degradation only. Never report local inference as complete until the model is provisioned and a signed supported device executes a real generation.
 - Use `Scripts/provision-coreai-model.sh` as the preferred export + install workflow. Product repositories may keep thin wrappers that choose destination/model names, but must not duplicate AICoreKit export/copy/validation logic.
+- On-demand model delivery uses CoreAIModelDelivery and the shared download state/controls. Download only data from a product-selected HTTPS artifact; validate paths, lengths and hashes before atomic installation. Never claim a configured publication URL is live before uploading and validating the real artifact. See docs/MODEL_DELIVERY.md.
 - Keep generated model assets out of this repository. Host repositories must document their resource destination, git-ignore policy, and exact provisioning command.
 - Preserve the distinction between installed model resource, persistent preparation, current-process load, generation readiness, unload, and preparation-cache clearing.
 - Reuse `CoreAIModelProfile`, `CoreAIModelSettingsStore`, `CoreAIModelLifecycleController`, and `CoreAIDirectoryModelResourceProvider`; do not create product-specific parallel lifecycle state machines.
