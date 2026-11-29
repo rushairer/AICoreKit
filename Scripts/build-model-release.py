@@ -48,7 +48,10 @@ try:
     for index, (path, name, size) in enumerate(files):
         asset = f"model-{index:05d}"
         with path.open("rb") as data:
-            digest = hashlib.file_digest(data, "sha256").hexdigest()
+            hasher = hashlib.sha256()
+            for chunk in iter(lambda: data.read(1024 * 1024), b""):
+                hasher.update(chunk)
+            digest = hasher.hexdigest()
         shutil.copyfile(path, output / asset)
         entries.append(dict(path=name, asset=asset, bytes=size, sha256=digest))
     manifest = dict(schemaVersion=1, artifactID=args.artifact_id,

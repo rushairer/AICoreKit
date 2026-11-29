@@ -32,7 +32,8 @@ are fixed in the app contract; do not republish different bytes under the tag.
 sh Scripts/provision-coreai-model.sh --destination /tmp/qwen3-ios-model --output-name qwen3-ios-model
 python3 Scripts/build-model-release.py --source /tmp/qwen3-ios-model --output /tmp/qwen3-ios-release
 gh release create qwen3-0.6b-ios-v1 --repo rushairer/AICoreKit --draft --title "Qwen3-0.6B iOS model v1" --notes "Core AI model data; review license notices."
-gh release upload qwen3-0.6b-ios-v1 /tmp/qwen3-ios-release/model-* --repo rushairer/AICoreKit
+gh release upload qwen3-0.6b-ios-v1 /tmp/qwen3-ios-release/model-[0-9]* --repo rushairer/AICoreKit
+gh release upload qwen3-0.6b-ios-v1 /tmp/qwen3-ios-release/model-manifest.json --repo rushairer/AICoreKit
 # Add the required model license notices to the release, then publish.
 gh release edit qwen3-0.6b-ios-v1 --repo rushairer/AICoreKit --draft=false
 ```

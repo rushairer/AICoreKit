@@ -5,9 +5,11 @@ import SwiftUI
 @MainActor
 public struct CoreAIModelDownloadControls: View {
     @ObservedObject private var store: CoreAIModelSettingsStore
+    private let allowsDownload: Bool
 
-    public init(store: CoreAIModelSettingsStore) {
+    public init(store: CoreAIModelSettingsStore, allowsDownload: Bool = true) {
         self.store = store
+        self.allowsDownload = allowsDownload
     }
 
     public var body: some View {
@@ -25,7 +27,7 @@ public struct CoreAIModelDownloadControls: View {
                     }
                     .buttonStyle(.borderless)
                 }
-            } else if store.state == .missingModel {
+            } else if allowsDownload && store.state == .missingModel {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Download the model once over Wi-Fi. First preparation is still required after download.", bundle: .module)
                         .font(.footnote)

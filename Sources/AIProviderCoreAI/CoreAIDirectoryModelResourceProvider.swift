@@ -43,6 +43,10 @@ public struct CoreAIDirectoryModelResourceProvider:
     public func modelResource()
         async throws -> CoreAIModelResource?
     {
+        resolvedResource()
+    }
+
+    public func resolvedResource() -> CoreAIModelResource? {
         guard
             let directoryURL,
             directoryExists(

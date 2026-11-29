@@ -133,20 +133,28 @@ public struct CoreAIModelDelivery: CoreAIModelResourceProviding, Sendable {
         )
     }
 
+    public var resolvedDirectoryURL: URL? {
+        resolvedResource().map { URL(fileURLWithPath: $0.path, isDirectory: true) }
+    }
+
     public func modelResource() async throws -> CoreAIModelResource? {
-        if let bundled = try await CoreAIDirectoryModelResourceProvider(
+        resolvedResource()
+    }
+
+    private func resolvedResource() -> CoreAIModelResource? {
+        if let bundled = CoreAIDirectoryModelResourceProvider(
             profile: profile, directoryURL: bundledDirectoryURL
-        ).modelResource() {
+        ).resolvedResource() {
             return bundled
         }
-        guard FileManager.default.fileExists(
-            atPath: installedDirectoryURL.appendingPathComponent(".aicorekit-installed").path
-        ) else {
+        guard (try? Data(contentsOf:
+            installedDirectoryURL.appendingPathComponent(".aicorekit-installed")
+        )) == Data(artifactID.utf8) else {
             return nil
         }
-        return try await CoreAIDirectoryModelResourceProvider(
+        return CoreAIDirectoryModelResourceProvider(
             profile: profile, directoryURL: installedDirectoryURL
-        ).modelResource()
+        ).resolvedResource()
     }
 
     /// A download is explicit; no request or model load happens at app launch.

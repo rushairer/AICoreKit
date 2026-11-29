@@ -37,13 +37,15 @@ public final class CoreAIModelSettingsStore:
         self.lifecycleController =
             lifecycleController
         self.state =
-            initialState
+            modelDelivery == nil ? initialState : .unavailable
 
         observationTask =
             Task { [weak self] in
                 let changes =
                     await lifecycleController
-                    .stateChanges()
+                    .stateChanges(includeCurrentState: false)
+
+                _ = await self?.refreshState()
 
                 for await lifecycleState
                     in changes
